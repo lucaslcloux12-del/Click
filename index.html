@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Cliques</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin: 10px 0;
+            color: #007bff;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.2s;
+        }
+
+        .btn-click {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-click:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Cliques:</h2>
+        <h1 id="contador">0</h1>
+        
+        <button class="btn-click" id="botao-clique">Clicar!</button>
+        <button class="btn-reset" id="botao-reset">Zerar</button>
+    </div>
+
+    <script>
+        // 1. Criamos a variável que vai guardar o número de cliques
+        let cliques = 0;
+
+        // 2. Selecionamos os elementos do HTML que vamos usar
+        const displayContador = document.getElementById('contador');
+        const botaoClique = document.getElementById('botao-clique');
+        const botaoReset = document.getElementById('botao-reset');
+
+        // 3. Função para atualizar o número na tela
+        function atualizarTela() {
+            displayContador.textContent = cliques;
+        }
+
+        // 4. Evento de clique no botão principal
+        botaoClique.addEventListener('click', () => {
+            cliques++; // Soma mais 1
+            atualizarTela();
+        });
+
+        // 5. Evento de clique no botão de reset
+        botaoReset.addEventListener('click', () => {
+            cliques = 0; // Volta para zero
+            atualizarTela();
+        });
+    </script>
+
+</body>
+</html>
+
